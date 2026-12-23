@@ -25,9 +25,9 @@ SouthQuinn.local
 └── Kenya (same 5 OUs)
 ```
 
-![Screenshot 1](Screenshots/Phase-1/001.png)
+![Screenshot 1](001.png)
 
-![Screenshot 2](Screenshots/Phase-1/002.png)
+![Screenshot 2](002.png)
 
 ### Group Policy Management
 
@@ -45,13 +45,13 @@ I configured the following password policy settings:
 
 I set the minimum password length to **12 characters**, requiring users to choose passwords of at least that length.
 
-![Screenshot 3](Screenshots/003.png)
+![Screenshot 3](003.png)
 
 - **Password Must Meet Complexity Requirements**
 
 I opened the properties of **Password Must Meet Complexity Requirements** and reviewed the Explain tab to understand how Windows evaluates password complexity, including its use of different character categories.
 
-![Screenshot 4](Screenshots/004.png)
+![Screenshot 4](004.png)
 
 - **Minimum Password Age**
 
@@ -67,9 +67,9 @@ I navigated to the following location:
 
 I opened Drive Maps and created a new mapped-drive preference. Using Group Policy Preferences lets me manage drive mappings centrally instead of configuring the same network location manually on each computer.
 
-![Screenshot 5](Screenshots/Phase-1/005.png)
+![Screenshot 5](005.png)
 
-![Screenshot 6](Screenshots/Phase-1/006.png)
+![Screenshot 6](006.png)
 
 1. Desktop Wallpaper Policy
 
@@ -91,9 +91,9 @@ I also checked the downloaded wallpaper file in File Explorer to confirm its loc
 
 This gave me a way to manage desktop appearance centrally through Group Policy.
 
-![Screenshot 7](Screenshots/Phase-1/007.png)
+![Screenshot 7](007.png)
 
-![Screenshot 8](Screenshots/Phase-1/008.png)
+![Screenshot 8](008.png)
 
 1. Restricting Users from accessing the control panel 
 
@@ -109,9 +109,9 @@ I changed the policy setting from Not Configured to **Enabled**.
 
 I enabled this setting to prevent users from opening Control Panel and PC Settings. I used the policy settings list to check that the setting was enabled. This allows me to manage access to system settings centrally rather than configuring each computer individually.
 
-![Screenshot 9](Screenshots/Phase-1/009.png)
+![Screenshot 9](009.png)
 
-![Screenshot 10](Screenshots/Phase-1/010.png)
+![Screenshot 10](010.png)
 
 1. Restricting USB Devices 
 
@@ -125,23 +125,23 @@ I changed the policy setting to **Enabled**.
 
 Enabling this setting prevents users within the policy's scope from accessing removable storage devices, including USB drives.
 
-![Screenshot 11](Screenshots/Phase-1/011.png)
+![Screenshot 11](011.png)
 
 1. Account Lockout Policy 
 
 I opened the Account Lockout Policy in Group Policy Management Editor and enabled **Account lockout threshold**, setting it to **4 invalid logon attempts**. I also set the lockout duration to 30 minutes and the counter reset period to 30 minutes. These settings make repeated password guessing more difficult by temporarily locking an account after four unsuccessful attempts.
 
-![Screenshot 12](Screenshots/Phase-1/012.png)
+![Screenshot 12](012.png)
 
-![Screenshot 13](Screenshots/Phase-1/013.png)
+![Screenshot 13](013.png)
 
 I then created a second virtual machine running **Windows 10 Education** to act as a client that could join the **SouthQuinn.local** domain.
 
 I downloaded the Windows 10 ISO image and used VMware Workstation Pro to create the new virtual machine.
 
-![Screenshot 14](Screenshots/Phase-1/014.png)
+![Screenshot 14](014.png)
 
-![Screenshot 15](Screenshots/Phase-1/015.png)
+![Screenshot 15](015.png)
 
 After creating the client, I returned to the Windows Server to check the network and DNS configuration needed for the client to join the domain.
 
@@ -149,7 +149,7 @@ After creating the client, I returned to the Windows Server to check the network
 
 I used Command Prompt to configure and inspect the server's DNS settings. I set the preferred DNS server to **127.0.0.1** and added **8.8.8.8** as the alternate DNS server. I then ran **ipconfig /all**, which reported the server's IP address as **192.168.22.132**. To check connectivity, I pinged both **127.0.0.1** and **8.8.8.8**; both tests received replies with no packet loss.
 
-![Screenshot 16](Screenshots/Phase-1/016.png)
+![Screenshot 16](016.png)
 
 **2. Configuring DNS on the Windows 10 client**
 
@@ -162,7 +162,7 @@ I entered:
 
 I set the preferred DNS address to the Windows Server because it hosts the DNS service for my domain.
 
-![Screenshot 17](Screenshots/Phase-1/017.png)
+![Screenshot 17](017.png)
 
 **3. Testing network connectivity and DNS resolution**
 
@@ -183,7 +183,7 @@ After correcting the DNS configuration, I ran **nslookup southquinn.local** agai
 
 The successful lookup confirmed that the client could resolve the domain name through the Windows Server.
 
-![Screenshot 18](Screenshots/Phase-1/018.png)
+![Screenshot 18](018.png)
 
 **4. Joining the Windows 10 client to the domain**
 
@@ -199,9 +199,9 @@ A confirmation message appeared:
 
 I then restarted the Windows 10 client to complete the domain-joining process.
 
-![Screenshot 19](Screenshots/Phase-1/019.png)
+![Screenshot 19](019.png)
 
-![Screenshot 20](Screenshots/Phase-1/020.png)
+![Screenshot 20](020.png)
 
 **5. Signing in with a domain account**
 
@@ -213,9 +213,9 @@ The sign-in screen showed that I was signing in to **SOUTHQUINN**. Windows then 
 
 This completed the domain-join process and confirmed that I could sign in to the Windows 10 client with a **SouthQuinn.local** user account.
 
-![Screenshot 21](Screenshots/Phase-1/021.png)
+![Screenshot 21](021.png)
 
-![Screenshot 22](Screenshots/Phase-1/022.png)
+![Screenshot 22](022.png)
 
 With the client joined to the domain, I moved on to reviewing the GPOs created earlier and testing how they applied to the client.
 
@@ -238,7 +238,7 @@ The South Africa Users OU contained:
 
 I also checked the security filtering and noted that **Authenticated Users** was listed.
 
-![Screenshot 23](Screenshots/Phase-1/023.png)
+![Screenshot 23](023.png)
 
 **2. Moving the Newly Joined Client into its Designated OU**
 
@@ -260,7 +260,7 @@ I organized computers and users into their appropriate Organizational Units (OUs
 
 Placing newly joined computers in their designated OUs lets me manage them through the appropriate Group Policy structure instead of leaving them in the default Computers container. It also keeps the SouthQuinn.local environment organized as I add more client machines.
 
-![Screenshot 24](Screenshots/Phase-1/024.png)
+![Screenshot 24](024.png)
 
  
 
@@ -278,9 +278,9 @@ The restriction appeared when I tried to open Control Panel, confirming that the
 
 **Result:** The Control Panel restriction was successfully demonstrated on the Windows 10 client.
 
-![Screenshot 25](Screenshots/Phase-1/025.png)
+![Screenshot 25](025.png)
 
-![Screenshot 26](Screenshots/Phase-1/026.png)
+![Screenshot 26](026.png)
 
 When a policy does not apply immediately, I can request an update from the client by running **gpupdate /force** in Command Prompt. This refreshes Group Policy without waiting for the next scheduled update.
 
@@ -290,9 +290,9 @@ When a policy does not apply immediately, I can request an update from the clien
 
 To make the wallpaper available over the network, I configured a shared folder on the server and granted the domain user Michael Scott **Read access**. On the client, I used **Windows + R** to open the wallpaper file through the UNC path **\WIN-2LAB5HARK\Wallpappers\southquinn.jpg**. This allowed the client to use the image stored on the server instead of relying on a local copy. Giving the user only the access needed also follows the principle of least privilege.
 
-![Screenshot 27](Screenshots/Phase-1/027.png)
+![Screenshot 27](027.png)
 
-![Screenshot 28](Screenshots/Phase-1/028.png)
+![Screenshot 28](028.png)
 
 ## Setting up File and Folder Sharing on the Windows Server
 
@@ -328,11 +328,11 @@ What I learned
 - Granting permissions to a group such as Domain Users is simpler than adding each user individually.
 - Share permissions control access over the network, and they work together with NTFS permissions on the Security tab. The more restrictive result applies.
 
-![Screenshot 29](Screenshots/Phase-1/029.png)
+![Screenshot 29](029.png)
 
-![Screenshot 30](Screenshots/Phase-1/030.png)
+![Screenshot 30](030.png)
 
-![Screenshot 31](Screenshots/Phase-1/031.png)
+![Screenshot 31](031.png)
 
 ---
 
@@ -367,13 +367,13 @@ SHARED (S:) showed up on the client but not on the server. I ran **gpresult /sco
 
 This explains why the policy did not apply to Administrator. A user policy follows the location of the user account, so this is expected with the current links. Administrator is already a member of Domain Users, and group membership alone does not bring an account into the GPO's scope.
 
-![Screenshot 32](Screenshots/Phase-1/032.png)
+![Screenshot 32](032.png)
 
-![Screenshot 33](Screenshots/Phase-1/033.png)
+![Screenshot 33](033.png)
 
-![Screenshot 34](Screenshots/Phase-1/034.png)
+![Screenshot 34](034.png)
 
-![Screenshot 35](Screenshots/Phase-1/035.png)
+![Screenshot 35](035.png)
 
 ### Implementing quotas and file screening using File Server Resource Manager
 
@@ -383,9 +383,9 @@ I added the File Server Resource Manager role service to the server and created 
 
 Storage quotas are a best practice because they stop one user from filling the disk at everyone else's expense. This is especially important here because the shared folder is on the same volume as the operating system. Quotas also encourage users to keep only what they need and make storage and backups easier to plan.
 
-![Screenshot 36](Screenshots/Phase-1/036.png)
+![Screenshot 36](036.png)
 
-![Screenshot 37](Screenshots/Phase-1/037.png)
+![Screenshot 37](037.png)
 
 **File Type Restriction**
 
@@ -393,7 +393,7 @@ I created an active file screen on **C:\Shared** using a template named SHARED. 
 
 File type restrictions are a best practice because they keep the share for its intended purpose and save space that personal media would otherwise take up. Blocking executable and compressed files can also reduce the risk of malware spreading through the share. File screening relies mainly on file names and extensions, so it works alongside antivirus and access permissions rather than replacing them.
 
-![Screenshot 38](Screenshots/Phase-1/038.png)
+![Screenshot 38](038.png)
 
 ---
 
@@ -403,43 +403,43 @@ Essential security measures for all computers at SouthQuinn.local
 
 1. I edited the Default Domain Policy so that the password requirements would apply across the domain. I configured the password settings to strengthen account security.
 
-![Screenshot 39](Screenshots/Phase-1/039.png)
+![Screenshot 39](039.png)
 
 I tested the password policy from the Windows 10 client.
 
 I selected **Other user** and attempted to sign in to a domain account using a deliberately weak password. The policy rejected the password, as expected.
 
-![Screenshot 40](Screenshots/Phase-1/040.png)
+![Screenshot 40](040.png)
 
-![Screenshot 41](Screenshots/Phase-1/041.png)
+![Screenshot 41](041.png)
 
 After entering a password that met the configured requirements, I was able to change the password and sign in.
 
-![Screenshot 42](Screenshots/Phase-1/042.png)
+![Screenshot 42](042.png)
 
-![Screenshot 43](Screenshots/Phase-1/043.png)
+![Screenshot 43](043.png)
 
 1.  Account Lockout Policy Configuration
 - I used a low lockout threshold to make repeated password-guessing attempts more difficult.
 
-![Screenshot 44](Screenshots/Phase-1/044.png)
+![Screenshot 44](044.png)
 
  
 
 After three incorrect password attempts, the domain locked the client account, demonstrating the account lockout policy.
 
-![Screenshot 45](Screenshots/Phase-1/045.png)
+![Screenshot 45](045.png)
 
 1. Use Rights Asseignment
 - Restricting certain user groups from performing tasks, remote desktop services and more.
 - In this User Rights GPO I restricted the Human Resources group from logging on locally.
 - I also enabled the IT group to use Remote Desktop Services.
 
-![Screenshot 46](Screenshots/Phase-1/046.png)
+![Screenshot 46](046.png)
 
 I tested the restriction by attempting to sign in to the server with a non-administrative account. Windows denied the sign-in, which was consistent with the user-rights policy I had configured.
 
-![Screenshot 47](Screenshots/Phase-1/047.png)
+![Screenshot 47](047.png)
 
 Setting Different Password Policies for Different user groups using AD Administrative Centre
 
@@ -447,7 +447,7 @@ Fine-Grained Password Policies:
 
 I configured the IT Password Policy (ITPasswordPolicy) with a precedence of 1 and applied it to the IT, IT Kenya, and IT Nigeria groups. I enabled the minimum password length requirement of 15 characters, password complexity, and password history to remember the last five passwords. I also configured the minimum password age to one day and the maximum password age to 42 days, requiring users to change their passwords after this period. Additionally, I enabled the account lockout policy to lock accounts after three consecutive failed login attempts, with the failed login attempt counter resetting after 30 minutes and accounts remaining locked for 30 minutes. Reversible password encryption remains disabled, and protection against accidental deletion is enabled.
 
-![Screenshot 48](Screenshots/Phase-1/048.png)
+![Screenshot 48](048.png)
 
 ## Service Accounts
 
@@ -474,61 +474,61 @@ Simple characteristics:
 
 I created a new OU named **Service Accounts** and added a user account called **Website Login** inside it.
 
-![Screenshot 49](Screenshots/Phase-1/049.png)
+![Screenshot 49](049.png)
 
 I signed in to the client using the new service account and installed the Sysinternals Suite. I used its Autologon utility to configure automatic sign-in for the account.
 
-![Screenshot 50](Screenshots/Phase-1/050.png)
+![Screenshot 50](050.png)
 
 I launched the Autologon utility and configured the client to sign in to the service account automatically when it restarted.
 
-![Screenshot 51](Screenshots/Phase-1/051.png)
+![Screenshot 51](051.png)
 
-![Screenshot 52](Screenshots/Phase-1/052.png)
+![Screenshot 52](052.png)
 
 I restarted the client to test the configuration. It signed in automatically using the service account.
 
-![Screenshot 53](Screenshots/Phase-1/053.png)
+![Screenshot 53](053.png)
 
-![Screenshot 54](Screenshots/Phase-1/054.png)
+![Screenshot 54](054.png)
 
 I then configured the browser to open the webpage automatically when the service account signed in.
 
-![Screenshot 55](Screenshots/Phase-1/055.png)
+![Screenshot 55](055.png)
 
-![Screenshot 56](Screenshots/Phase-1/056.png)
+![Screenshot 56](056.png)
 
 I used Claude AI to help create a webpage for the fictional company.
 
-![Screenshot 57](Screenshots/Phase-1/057.png)
+![Screenshot 57](057.png)
 
-![Screenshot 58](Screenshots/Phase-1/058.png)
+![Screenshot 58](058.png)
 
-![Screenshot 59](Screenshots/Phase-1/059.png)
+![Screenshot 59](059.png)
 
-![Screenshot 60](Screenshots/Phase-1/060.png)
+![Screenshot 60](060.png)
 
 I relaunched the browser and confirmed that the webpage opened automatically.
 
 I also configured the browser to open the webpage in full-screen mode.
 
-![Screenshot 61](Screenshots/Phase-1/061.png)
+![Screenshot 61](061.png)
 
 After restarting the client, the service account signed in automatically and the browser opened the webpage in the configured mode.
 
-![Screenshot 62](Screenshots/Phase-1/062.png)
+![Screenshot 62](062.png)
 
-![Screenshot 63](Screenshots/Phase-1/063.png)
+![Screenshot 63](063.png)
 
-![Screenshot 64](Screenshots/Phase-1/064.png)
+![Screenshot 64](064.png)
 
-![Screenshot 65](Screenshots/Phase-1/065.png)
+![Screenshot 65](065.png)
 
 Finally, I created a Group Policy Object (GPO) named **Restrict Logon to Service Account** and linked it to the Computer OUs in South Africa, Kenya and Nigeria. I enabled and enforced the GPO links across all three locations. To test the policy, I attempted to sign in using Michael Scott's account. Windows blocked the sign-in and displayed a message that the sign-in method was not allowed, confirming that the restriction was taking effect.
 
-![Screenshot 66](Screenshots/Phase-1/066.png)
+![Screenshot 66](066.png)
 
-![Screenshot 67](Screenshots/Phase-1/067.png)
+![Screenshot 67](067.png)
 
 ---
 
@@ -545,156 +545,156 @@ The additional tools introduced in this phase are:
 
 I prepared the Windows client for remote Active Directory administration by checking its version with **Get-ComputerInfo**. This identified it as Windows 10 Education, version 2009, OS build 19045. I then added the Active Directory RSAT capability and checked the optional-feature installation status. This made the Active Directory Domain Services and Lightweight Directory Services tools available on the client, allowing me to manage the domain without carrying out every task directly on the server.
 
-![Screenshot 68](Screenshots/Phase-2/068.png)
+![Screenshot 68](068.png)
 
-![Screenshot 69](Screenshots/Phase-2/069.png)
+![Screenshot 69](069.png)
 
-![Screenshot 70](Screenshots/Phase-2/070.png)
+![Screenshot 70](070.png)
 
-![Screenshot 71](Screenshots/Phase-2/071.png)
+![Screenshot 71](071.png)
 
 Once the tools were in place, I opened an elevated PowerShell session and imported the Active Directory module with **Import-Module ActiveDirectory**. I then ran **Get-ADDomain** to inspect the domain information. The output confirmed that the domain name was **SouthQuinn.local**, the distinguished name was **DC=SouthQuinn,DC=local**, and the domain controller reported in the output was **WIN-2ALUPB5HKAR.SouthQuinn.local**. I also queried the domain's Organizational Units with **Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName**. This allowed me to inspect the existing OU hierarchy for South Africa, Nigeria and Kenya, including their Computer, Users, Server and departmental OUs, as well as the Service Accounts OU.
 
-![Screenshot 72](Screenshots/Phase-2/072.png)
+![Screenshot 72](072.png)
 
-![Screenshot 73](Screenshots/Phase-2/073.png)
+![Screenshot 73](073.png)
 
 After inspecting the existing structure, I created a new top-level OU for the fictional company Dunder Mifflin. I used the domain distinguished name as the parent path and supplied a description to identify the OU as having been created with PowerShell for the home lab. My first command attempt returned a parameter error because I used an unsupported parameter name. I corrected the command and tried again; PowerShell then reported that an object with that name was already in use. I queried the OU to inspect the existing object and confirmed that **Dunder Mifflin** existed at **OU=Dunder Mifflin,DC=SouthQuinn,DC=local**. The later verification output also showed the description and that protection against accidental deletion was enabled. I therefore treated the OU as created and verified, rather than repeatedly creating it.
 
-![Screenshot 74](Screenshots/Phase-2/074.png)
+![Screenshot 74](074.png)
 
-![Screenshot 75](Screenshots/Phase-2/075.png)
+![Screenshot 75](075.png)
 
 With the Dunder Mifflin OU available, I created user accounts inside it using **New-ADUser**. I created accounts for **Dwight Schrute**, **Jim Halpert**, **Pam Beesly**, **Kevin Malone** and **Michael Scott**, supplying their names, logon names and role titles. I initially created the accounts in a disabled state using **-Enabled $false**, then set their passwords and enabled them. I checked each account's properties and confirmed its **Enabled** status. The verification confirmed that the accounts were enabled after I corrected the command syntax and used the Active Directory module's **Set-ADAccountPassword** cmdlet correctly.
 
-![Screenshot 76](Screenshots/Phase-2/076.png)
+![Screenshot 76](076.png)
 
-![Screenshot 77](Screenshots/Phase-2/077.png)
+![Screenshot 77](077.png)
 
-![Screenshot 78](Screenshots/Phase-2/078.png)
+![Screenshot 78](078.png)
 
-![Screenshot 79](Screenshots/Phase-2/079.png)
+![Screenshot 79](079.png)
 
-![Screenshot 80](Screenshots/Phase-2/080.png)
+![Screenshot 80](080.png)
 
 During this process, I encountered several command and password errors. I used a command name that PowerShell did not recognise, supplied an incorrect parameter to **Set-ADAccountPassword**, and tried to enable an account with a password that did not meet the domain's length, complexity or history requirements. I used **Get-Command Set-ADAccountPassword** to check the correct cmdlet syntax and parameters, then repeated the password-setting and account-enabling steps. After correcting the commands and using passwords that met the domain policy, I successfully enabled the accounts. Working through these errors helped me become more familiar with the Active Directory cmdlets and how to troubleshoot them.
 
-![Screenshot 81](Screenshots/Phase-2/081.png)
+![Screenshot 81](081.png)
 
-![Screenshot 82](Screenshots/Phase-2/082.png)
+![Screenshot 82](082.png)
 
 With the initial OU and user accounts in place, I continued by organizing the Dunder Mifflin users into departmental OUs, creating security groups and assigning users to the appropriate groups. I used PowerShell queries to check the directory changes and then moved on to the department-specific Group Policy configurations.
 
 I started by checking the existing OU structure before adding the departmental OUs.
 
-![Screenshot 83](Screenshots/Phase-2/083.png)
+![Screenshot 83](083.png)
 
 I used **Dunder Mifflin** as the parent OU and created a child OU named **Management**.
 
-![Screenshot 84](Screenshots/Phase-2/084.png)
+![Screenshot 84](084.png)
 
 To create the remaining OUs more efficiently, I used a PowerShell loop instead of entering a separate creation command for each OU. 
 
-![Screenshot 85](Screenshots/Phase-2/085.png)
+![Screenshot 85](085.png)
 
 This brought the total number of OUs inside Dunder Mifflin to six. 
 
-![Screenshot 86](Screenshots/Phase-2/086.png)
+![Screenshot 86](086.png)
 
 I then moved the user accounts I had created earlier into their departmental OUs, starting with Michael Scott in Management. 
 
-![Screenshot 87](Screenshots/Phase-2/087.png)
+![Screenshot 87](087.png)
 
 After moving Michael, I checked his location. The distinguished name was not displayed in the format I expected, so I adjusted my query to return the required property and confirm his OU path.
 
-![Screenshot 88](Screenshots/Phase-2/088.png)
+![Screenshot 88](088.png)
 
 I used a PowerShell loop to move Jim, Dwight, Stanley and Phyllis into the Sales OU.
 
-![Screenshot 89](Screenshots/Phase-2/089.png)
+![Screenshot 89](089.png)
 
 I encountered the same display issue when checking their locations. I specified the distinguished name property in the query so PowerShell returned the OU paths. 
 
-![Screenshot 90](Screenshots/Phase-2/090.png)
+![Screenshot 90](090.png)
 
 After moving the four Sales users, I continued with the remaining accounts and checked their OU locations. 
 
-![Screenshot 91](Screenshots/Phase-2/091.png)
+![Screenshot 91](091.png)
 
 I moved Pam Beesly into the IT OU, reflecting her role in the fictional company. 
 
-![Screenshot 92](Screenshots/Phase-2/092.png)
+![Screenshot 92](092.png)
 
 I moved Toby into the Human Resources OU.
 
-![Screenshot 93](Screenshots/Phase-2/093.png)
+![Screenshot 93](093.png)
 
 Once I had moved the accounts, I used a PowerShell loop to check that each user was in the intended OU.
 
-![Screenshot 94](Screenshots/Phase-2/094.png)
+![Screenshot 94](094.png)
 
 I then created departmental security groups. I used Global Security Groups to organize users by department and make it easier to assign permissions to groups rather than to individual accounts. 
 
-![Screenshot 95](Screenshots/Phase-2/095.png)
+![Screenshot 95](095.png)
 
 While creating the security groups, I initially entered the wrong path for the Groups OU. As a result, the OU was not created and the groups I created were placed elsewhere in the directory. I located those groups, created the Groups OU in the correct location and moved the existing groups into it before creating the remaining groups. I also shortened the sAMAccountName values to keep the naming convention consistent.
 
-![Screenshot 96](Screenshots/Phase-2/096.png)
+![Screenshot 96](096.png)
 
 I assigned the 10 employee accounts to their respective departmental Global Security groups and verified their memberships with Get-ADGroupMember. Michael Scott is in Management; Dwight Schrute, Jim Halpert, Stanley Hudson and Phyllis are in Sales; Angela Martin, Kevin Malone and Oscar Martinez are in Accounting; Toby is in Human Resources; and Pam Beesly is in IT. The Warehouse group remains empty.
 
-![Screenshot 97](Screenshots/Phase-2/097.png)
+![Screenshot 97](097.png)
 
 I next prepared the Windows 10 client for remote Group Policy administration by checking the availability of the RSAT Group Policy Management Tools and the GroupPolicy PowerShell module.
 
 I added the RSAT Group Policy Management Tools to the Windows client so I could inspect and manage domain GPOs remotely instead of carrying out every task on the domain controller.
 
-![Screenshot 98](Screenshots/Phase-2/098.png)
+![Screenshot 98](098.png)
 
 I imported the GroupPolicy module and queried the available cmdlets to confirm that the Group Policy commands were accessible. 
 
-![Screenshot 99](Screenshots/Phase-2/099.png)
+![Screenshot 99](099.png)
 
 I retrieved the existing GPOs and reviewed their details before creating new policies. This gave me a baseline of the current configuration and helped me avoid creating duplicate policies. 
 
-![Screenshot 100](Screenshots/Phase-2/100.png)
+![Screenshot 100](100.png)
 
  
 I also checked the target OUs for existing GPO links. The query returned no linked GPOs for those OUs, giving me a clear starting point for the department-specific policies.
 
-![Screenshot 101](Screenshots/Phase-2/101.png)
+![Screenshot 101](101.png)
 
 I created the first department-specific GPO and linked it to the relevant OU. 
 
-![Screenshot 102](Screenshots/Phase-2/102.png)
+![Screenshot 102](102.png)
 
-![Screenshot 103](Screenshots/Phase-2/103.png)
+![Screenshot 103](103.png)
 
 I configured the first policy to restrict users in the Management OU from accessing Control Panel and PC settings. I applied it through an OU-linked GPO so the restriction could be managed centrally for the department rather than configured separately on each computer. 
 
-![Screenshot 104](Screenshots/Phase-2/104.png)
+![Screenshot 104](104.png)
 
 I signed out and signed back in as **mscott** to test the policy. 
 
-![Screenshot 105](Screenshots/Phase-2/105.png)
+![Screenshot 105](105.png)
 
 Logging In
 
-![Screenshot 106](Screenshots/Phase-2/106.png)
+![Screenshot 106](106.png)
 
 The policy worked as configured.
 
 To identify the policy responsible for the restriction, I ran **gpresult /scope:user /r** in Command Prompt. The results listed the Management GPO, confirming that the intended policy was applied. 
 
-![Screenshot 107](Screenshots/Phase-2/107.png)
+![Screenshot 107](107.png)
 
 I created a separate GPO for users in the Sales OU. Keeping the Sales and Management policies separate allows me to target settings to each department and make changes without affecting the other. 
 
-![Screenshot 108](Screenshots/Phase-2/108.png)
+![Screenshot 108](108.png)
 
-![Screenshot 109](Screenshots/Phase-2/109.png)
+![Screenshot 109](109.png)
 
-![Screenshot 110](Screenshots/Phase-2/110.png)
+![Screenshot 110](110.png)
 
 I also configured a GPO to restrict removable storage for Sales workstations. The department handles customer information, so limiting the use of USB storage helps reduce the risk of data being copied outside the organization or malicious files being introduced through removable devices. The intended configuration allows users to read files from removable storage but prevents them from writing or copying files to it.
 
@@ -702,35 +702,35 @@ I also configured a GPO to restrict removable storage for Sales workstations. Th
 
 I linked the removable-storage policy to the Sales OU. I then created a separate Wallpaper GPO for the Accounting OU to give users in that department a consistent desktop background that I could manage centrally. 
 
-![Screenshot 112](Screenshots/Phase-2/112.png)
+![Screenshot 112](112.png)
 
-![Screenshot 113](Screenshots/Phase-2/113.png)
+![Screenshot 113](113.png)
 
-![Screenshot 114](Screenshots/Phase-2/114.png)
+![Screenshot 114](114.png)
 
-![Screenshot 115](Screenshots/Phase-2/115.png)
+![Screenshot 115](115.png)
 
-![Screenshot 116](Screenshots/Phase-2/116.png)
+![Screenshot 116](116.png)
 
-![Screenshot 117](Screenshots/Phase-2/117.png)
+![Screenshot 117](117.png)
 
 I signed in as Kevin Malone, whose account is in the Accounting OU, to test the Wallpaper GPO. 
 
-![Screenshot 118](Screenshots/Phase-2/118.png)
+![Screenshot 118](118.png)
 
 When I signed in as Kevin, the previous domain wallpaper appeared instead of the Accounting wallpaper. I ran **gpresult /scope:user /r** and found that the older domain GPO was taking precedence over the Accounting Wallpaper GPO. This helped me understand that linking a GPO does not guarantee that its settings will take effect when another applicable GPO configures the same setting. I returned to the server, reviewed the linked policies and their order, and identified the precedence conflict. The Accounting GPO's Enforced status was set to False, so I adjusted the link order to give it higher precedence.
 
-![Screenshot 119](Screenshots/Phase-2/119.png)
+![Screenshot 119](119.png)
 
 I changed the link order of the **Accounting_Wallpaper** GPO to **1**, giving it the highest precedence among the linked policies. 
 
-![Screenshot 120](Screenshots/Phase-2/120.png)
+![Screenshot 120](120.png)
 
 I signed in again as Kevin Malone and restarted the client. The Accounting wallpaper appeared, confirming that changing the GPO link order resolved the conflict and that the intended policy was now taking effect. 
 
-![Screenshot 121](Screenshots/Phase-2/121.png)
+![Screenshot 121](121.png)
 
-![Screenshot 122](Screenshots/Phase-2/122.png)
+![Screenshot 122](122.png)
 
 ---
 
@@ -752,53 +752,53 @@ I tested the script on COMP01. It is intended to be read-only: it gathers inform
 
 I created a folder named **HelpdeskScript** on the client's Desktop to keep the PowerShell script and its generated reports together. I saved the script as **Get-HelpdeskDiagnostics.ps1** Keeping the script and output in a dedicated folder makes it easier to locate, run and review the diagnostics without mixing them with unrelated files.
 
-![Screenshot 123](Screenshots/Phase-3/123.png)
+![Screenshot 123](123.png)
 
 I used Windows PowerShell ISE to build and run the **.ps1** file. PowerShell ISE is suitable for this because it can query Windows management information, inspect network configuration, test connections and read event logs using built-in cmdlets. I added the script in separate sections so that each diagnostic check could be tested and verified before moving on.
 
-![Screenshot 124](Screenshots/Phase-3/124.png)
+![Screenshot 124](124.png)
 
-![Screenshot 125](Screenshots/Phase-3/125.png)
+![Screenshot 125](125.png)
 
 The first section collects the computer and user context using **Win32_ComputerSystem** and **Win32_OperatingSystem**. This information is useful at the start of a support call because it identifies which device is being investigated, who is signed in, whether the computer is domain-joined, which Windows version it is running and when it last started. On COMP01, the output identified the computer as **COMP01**, showed the signed-in account as **SOUTHQUINN\Administrator**, confirmed membership of **SouthQuinn.local** and reported Windows 10 Education. This establishes the basic identity and operating-system context for the remaining checks.
 
 The second section uses **Get-NetIPConfiguration** to collect the active IPv4 network configuration. This helps confirm that the client has an address, a default gateway and the expected DNS servers before investigating domain or internet connectivity. COMP01 reported IPv4 address **192.168.22.134**, gateway **192.168.22.2** and DNS servers **192.168.22.132** and **8.8.8.8**. The first DNS address is the lab domain controller. I noted the public alternate DNS address because domain clients should normally rely on internal DNS for Active Directory records; using an external DNS server as an alternate can lead to inconsistent domain name resolution. External name resolution is better handled through DNS forwarders configured on the internal DNS server.
 
-![Screenshot 126](Screenshots/Phase-3/126.png)
+![Screenshot 126](126.png)
 
 The third section checks whether the client can resolve the domain name and the domain controller's fully qualified domain name. DNS is essential to Active Directory because clients use DNS records to locate domain services. My first default lookup returned a name-not-found error, so I tested the records directly against the domain controller at **192.168.22.132**. Both **SouthQuinn.local** and **WIN-2ALUPB5HKAR.SouthQuinn.local** then resolved to **192.168.22.132**. I updated the script to specify the internal DNS server explicitly, making the test consistent with the lab's intended DNS configuration. This confirmed that the records existed and could be resolved by the domain controller's DNS service.
 
-![Screenshot 127](Screenshots/Phase-3/127.png)
+![Screenshot 127](127.png)
 
 The fourth section tests TCP connectivity from COMP01 to the domain controller on ports used by common domain services. Port 53 is used for DNS, 88 for Kerberos authentication, 389 for LDAP directory access and 445 for SMB file and network-share access. These checks help narrow down connectivity problems by testing individual service ports rather than relying only on a ping response. All four tests returned **PASS** on COMP01. This shows that TCP connections to those ports succeeded at the time of testing.
 
-![Screenshot 128](Screenshots/Phase-3/128.png)
+![Screenshot 128](128.png)
 
 COMP01 can establish TCP connections to the domain controller on the ports tested.
 
 The fifth section checks fixed local disks using **Win32_LogicalDisk** and calculates the percentage of free capacity. Low disk space can prevent Windows updates, application installations, temporary files and normal system operations from completing successfully. COMP01's C: drive had approximately 29.68 GB total capacity and only 0.25 GB free, equal to about 0.86% available space. The script correctly displayed a low-disk-space warning. This was a real issue identified during testing and demonstrates how the script can highlight a condition that should be investigated by a technician. I did not make cleanup changes as part of this read-only diagnostic exercise.
 
-![Screenshot 129](Screenshots/Phase-3/129.png)
+![Screenshot 129](129.png)
 
 The sixth section checks the status of four Windows services that support common client functions: **Dnscache** (DNS Client), **Netlogon** (domain authentication and secure-channel functions), **LanmanWorkstation** (client access to network shares) and **Dhcp** (automatic network configuration when DHCP is used). A stopped service is not automatically a fault in every situation, so the result must be interpreted in the context of the computer's configuration. During this test, all four services were running on COMP01.
 
-![Screenshot 130](Screenshots/Phase-3/130.png)
+![Screenshot 130](130.png)
 
 The seventh section queries the Windows System event log for recent critical/error-level events from the previous 24 hours, limiting the displayed results to the latest ten entries. Event logs provide supporting evidence when a user reports application, service, startup or system problems. COMP01 returned events 10005, 7000 and 7009 relating to the Microsoft Copilot Elevation Service failing to start within the expected time. These entries were recorded for investigation, but they do not by themselves show an Active Directory or domain connectivity failure. The script reports the events rather than attempting to restart or repair the service.
 
-![Screenshot 131](Screenshots/Phase-3/131.png)
+![Screenshot 131](131.png)
 
 Finally, I used PowerShell's **Start-Transcript** and **Stop-Transcript** cmdlets to capture the script's console output in a text report. The report is saved in a dedicated **Reports** folder with a timestamp in its filename, which helps distinguish separate diagnostic runs and gives a technician an output that can be reviewed after the script finishes. The transcript records what the script displayed; it does not replace reviewing the underlying event details or investigating any warnings.
 
-![Screenshot 132](Screenshots/Phase-3/132.png)
+![Screenshot 132](132.png)
 
-![Screenshot 133](Screenshots/Phase-3/133.png)
+![Screenshot 133](133.png)
 
-![Screenshot 134](Screenshots/Phase-3/134.png)
+![Screenshot 134](134.png)
 
-![Screenshot 135](Screenshots/Phase-3/135.png)
+![Screenshot 135](135.png)
 
-![Screenshot 136](Screenshots/Phase-3/136.png)
+![Screenshot 136](136.png)
 
 This project has given me practical experience in building and managing an Active Directory domain, administering users, groups and Group Policy, and using PowerShell to automate helpdesk diagnostics. Working through several configuration problems and troubleshooting errors helped me understand how these technologies work, as well as how to verify and resolve problems in a domain environment. Overall, I gained a stronger understanding of Windows Server administration and IT support, and a better idea of how these skills apply in a real-world environment.
 
