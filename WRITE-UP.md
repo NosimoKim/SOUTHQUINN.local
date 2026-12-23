@@ -45,13 +45,13 @@ I configured the following password policy settings:
 
 I set the minimum password length to **12 characters**, requiring users to choose passwords of at least that length.
 
-![Screenshot 3](Screenshots/Phase-1/003.png)
+![Screenshot 3](Screenshots/003.png)
 
 - **Password Must Meet Complexity Requirements**
 
 I opened the properties of **Password Must Meet Complexity Requirements** and reviewed the Explain tab to understand how Windows evaluates password complexity, including its use of different character categories.
 
-![Screenshot 4](Screenshots/Phase-1/004.png)
+![Screenshot 4](Screenshots/004.png)
 
 - **Minimum Password Age**
 
