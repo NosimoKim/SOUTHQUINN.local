@@ -698,7 +698,7 @@ I created a separate GPO for users in the Sales OU. Keeping the Sales and Manage
 
 I also configured a GPO to restrict removable storage for Sales workstations. The department handles customer information, so limiting the use of USB storage helps reduce the risk of data being copied outside the organization or malicious files being introduced through removable devices. The intended configuration allows users to read files from removable storage but prevents them from writing or copying files to it.
 
-![Screenshot 111](Screenshots/Phase-2/111.png)
+![Screenshot 111](111.png)
 
 I linked the removable-storage policy to the Sales OU. I then created a separate Wallpaper GPO for the Accounting OU to give users in that department a consistent desktop background that I could manage centrally. 
 
